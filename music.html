@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(♡>𖥦<) /♥ - 音乐播放器</title>
+            <link rel="icon" type="image/svg+xml" href="\image\avatar.jpg">
+            <link rel="stylesheet" href="css/styles.css">
+            <link rel="stylesheet" href="css/fonts/inter.css">
+            <link rel="stylesheet" href="css/icons/custom-icons.css">
+            <link rel="stylesheet" href="css/music.css">
+</head>
+
+<body class="apple-music-tv">
+
+    <div class="apple-music-container">
+        <!-- 顶部导航 - 保留播放器特有的返回按钮 -->
+        <div class="music-player-header">
+            <div class="app-logo"><span>(♡>𖥦<) /♥ </span>Music</div>
+            <div class="app-nav">
+                <a href="index.html" class="nav-item back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    返回主页
+                </a>
+            </div>
+        </div>
+
+        <!-- 背景可视化 -->
+        <div class="music-visualizer">
+            <div class="visualizer-bg" id="visualizerBg"></div>
+        </div>
+
+        <!-- 主要内容 -->
+        <div class="music-content">
+            <!-- 左侧内容：专辑封面、歌名、播放控件、进度条 -->
+            <div class="left-content">
+                <!-- 专辑封面 -->
+                <div class="music-album-art">
+                    <div class="album-placeholder">
+                        <i class="fas fa-music"></i>
+                    </div>
+                </div>
+
+                <!-- 歌曲信息 -->
+                <div class="music-info">
+                    <h1 class="music-title" id="musicTitle">选择音乐</h1>
+                    <p class="music-artist" id="musicArtist">未知艺术家</p>
+                </div>
+
+                <!-- 手机端歌词容器 -->
+                <div class="mobile-lyrics-container">
+                    <div class="lyrics-wrapper">
+                        <div class="lyrics-content" id="mobileLyricsContent">
+                            <!-- 歌词会通过JavaScript动态添加 -->
+                            <div class="lyric-item">选择一首歌曲开始播放</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 控制按钮 -->
+                <div class="music-controls">
+                    <button class="control-btn-medium" id="shuffleBtn" aria-label="随机播放">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="control-btn-medium" id="prevBtn" aria-label="上一首">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn-large" id="playPauseBtn" aria-label="播放/暂停">
+                        <i class="fas fa-play" id="playPauseIcon"></i>
+                    </button>
+                    <button class="control-btn-medium" id="nextBtn" aria-label="下一首">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn-medium" id="loopBtn" aria-label="循环播放">
+                        <i class="fas fa-redo-alt"></i>
+                    </button>
+                </div>
+
+                <!-- 进度条 -->
+                <div class="music-progress">
+                    <div class="progress-bar-apple" id="progressBar">
+                        <div class="progress-fill-apple" id="progressFill"></div>
+                    </div>
+                    <!-- 时间显示 -->
+                    <div class="time-display-apple">
+                        <span id="currentTime">0:00</span>
+                        <span id="totalTime">0:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧内容：歌词显示区域 -->
+            <div class="right-content">
+                <div class="lyrics-container">
+                    <div class="lyrics-wrapper">
+                        <div class="lyrics-content" id="lyricsContent">
+                            <!-- 歌词会通过JavaScript动态添加 -->
+                            <div class="lyric-item">选择一首歌曲开始播放</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 引入播放器专用JavaScript -->
+    <script src="js/music.js"></script>
+    <script src="js/components.js"></script>
+</body>
+
+</html>

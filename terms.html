@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(♡>𖥦<) /♥ - 使用条款</title>
+            <link rel="icon" type="image/svg+xml" href="/image/avatar.jpg">
+            <link rel="stylesheet" href="css/styles.css">
+            <link rel="stylesheet" href="css/fonts/inter.css">
+            <link rel="stylesheet" href="css/icons/custom-icons.css">
+            <link rel="stylesheet" href="css/terms.css">
+</head>
+
+<body>
+    <!-- 背景音乐播放器 -->
+    <div class="music-player" id="musicPlayer">
+        <div class="music-toggle" id="musicToggle">
+            <i class="fas fa-music"></i>
+        </div>
+        <div class="music-panel" id="musicPanel">
+            <div class="music-header">
+                <h3>背景音乐</h3>
+                <button class="close-btn" id="closeMusic" aria-label="关闭音乐面板">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="music-controls">
+                <button class="control-btn" id="prevBtn" aria-label="上一首">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="control-btn play-btn" id="playBtn" aria-label="播放/暂停">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="control-btn" id="nextBtn" aria-label="下一首">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+            <div class="music-info">
+                <div class="song-title" id="songTitle">选择音乐</div>
+                <div class="song-artist" id="songArtist">-</div>
+            </div>
+            <div class="music-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="totalTime">0:00</span>
+                </div>
+            </div>
+            <div class="music-list">
+                <div class="song-item active" data-src="/mp3/哈基米 - 不再曼波 (哈基米纯享).mp3" data-title="不再曼波"
+                    data-artist="哈基米">
+                    <span class="song-name">不再曼波</span>
+                    <span class="song-duration">2:28</span>
+                </div>
+                <div class="song-item" data-src="/mp3/秃头少女 - 哈基米起床.mp3" data-title="哈基米起床" data-artist="秃头少女">
+                    <span class="song-name">哈基米起床</span>
+                    <span class="song-duration">2:12</span>
+                </div>
+                <div class="song-item" data-src="/mp3/齐天大基.mp3" data-title="齐天大基" data-artist="圆头耄耋猫">
+                    <span class="song-name">齐天大基</span>
+                    <span class="song-duration">2:26</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航栏容器 -->
+    <div id="navbar-container"></div>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 使用条款部分 -->
+        <section id="terms" class="section terms-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">使用条款</h2>
+                </div>
+                <div class="terms-content">
+                    <div class="terms-card">
+                        <h3>服务条款</h3>
+                        <p>欢迎访问本网站。使用本网站前，请您仔细阅读以下使用条款。通过访问或使用本网站，您同意受本使用条款的约束。如果您不同意本使用条款的任何部分，请立即停止访问或使用本网站。</p>
+                    </div>
+
+                    <div class="terms-card">
+                        <h3>用户行为规范</h3>
+                        <p>在使用本网站时，您同意遵守以下行为规范：</p>
+                        <ul>
+                            <li>遵守所有适用的法律法规</li>
+                            <li>尊重他人的知识产权和隐私</li>
+                            <li>不发布或传播任何非法、侵权、淫秽、骚扰、威胁、诽谤或其他不当内容</li>
+                            <li>不干扰或破坏本网站的正常运行</li>
+                            <li>不尝试未经授权访问本网站的任何部分或相关系统</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-card">
+                        <h3>知识产权</h3>
+                        <p>本网站上的所有内容，包括但不限于文本、图像、音频、视频、软件、代码、设计、布局、标志等，均受知识产权法律的保护。除非另有明确说明，本网站的所有内容均归本站所有。</p>
+                        <p>未经本站明确书面许可，您不得复制、修改、分发、出售、出租、传播或以其他方式使用本网站的任何内容。您只能出于个人、非商业目的查看本网站的内容。</p>
+                    </div>
+
+                    <div class="terms-card">
+                        <h3>免责声明</h3>
+                        <p>本网站提供的信息和内容仅供参考，不构成任何形式的建议或保证。本站不对本网站内容的准确性、完整性或及时性做出任何明示或暗示的保证。</p>
+                        <p>在法律允许的最大范围内，本站及其所有者、管理人员、员工、代理人不承担因使用或无法使用本网站而导致的任何直接、间接、偶然、特殊或后果性损害。</p>
+                    </div>
+
+                    <div class="terms-card">
+                        <h3>修改条款的权利</h3>
+                        <p>本站保留在任何时候修改、更新或替换本使用条款的权利。修改后的使用条款将在本网站上发布，您继续使用本网站将被视为接受修改后的使用条款。我们鼓励您定期查看本使用条款。</p>
+                    </div>
+
+                    <div class="terms-card">
+                        <h3>法律适用和争议解决</h3>
+                        <p>本使用条款的解释、效力及纠纷的解决，适用于中华人民共和国法律。如就本使用条款发生任何争议，双方应友好协商解决；协商不成的，任何一方均有权将争议提交至有管辖权的人民法院诉讼解决。</p>
+                    </div>
+
+                    <div class="terms-card">
+                        <h3>条款更新日期</h3>
+                        <p>本使用条款最后更新日期：2025年8月18日</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚容器 -->
+    <div id="footer-container"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/components.js"></script>
+</body>
+
+</html>

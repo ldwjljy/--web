@@ -1,0 +1,254 @@
+/* terms.css - 使用条款页面专用样式 */
+
+/* 页面特定变量 */
+:root {
+    --terms-accent-gradient: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 100%);
+}
+
+/* 使用条款部分样式 */
+.terms-section {
+    padding: 100px 0;
+    position: relative;
+    min-height: calc(100vh - 200px);
+}
+
+/* 背景装饰效果 */
+.terms-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 90% 30%, rgba(102, 126, 234, 0.07) 0%, rgba(102, 126, 234, 0) 70%);
+    z-index: -1;
+}
+
+.terms-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 70%, rgba(255, 45, 146, 0.05) 0%, rgba(255, 45, 146, 0) 70%);
+    z-index: -1;
+}
+
+/* 标题样式 */
+.terms-section .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.terms-section .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.terms-section .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+/* 内容区域样式 */
+.terms-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* 条款卡片样式 */
+.terms-card {
+    background: var(--surface);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 卡片悬浮效果 */
+.terms-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* 卡片渐变装饰 */
+.terms-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.terms-card:hover::before {
+    left: 100%;
+}
+
+/* 卡片标题样式 */
+.terms-card h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    position: relative;
+    display: inline-block;
+}
+
+.terms-card h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+/* 卡片段落样式 */
+.terms-card p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+/* 无序列表样式 */
+.terms-card ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.terms-card li {
+    position: relative;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.terms-card li::before {
+    content: '•';
+    position: absolute;
+    left: -20px;
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* 条款日期样式 */
+.terms-card:last-child {
+    border-top: 2px solid var(--primary-color);
+    background: linear-gradient(to bottom, rgba(0, 122, 255, 0.03), var(--surface));
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .terms-section {
+        padding: 80px 0 60px;
+    }
+    
+    .terms-section .section-title {
+        font-size: 2rem;
+    }
+    
+    .terms-card {
+        padding: 30px 20px;
+    }
+    
+    .terms-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .terms-content {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .terms-section {
+        padding: 70px 0 50px;
+    }
+    
+    .terms-section .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .terms-card h3 {
+        font-size: 1.35rem;
+    }
+    
+    .terms-card p, .terms-card li {
+        font-size: 15px;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.terms-card {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* 卡片延迟动画 */
+.terms-card:nth-child(1) { animation-delay: 0.1s; }
+.terms-card:nth-child(2) { animation-delay: 0.2s; }
+.terms-card:nth-child(3) { animation-delay: 0.3s; }
+.terms-card:nth-child(4) { animation-delay: 0.4s; }
+.terms-card:nth-child(5) { animation-delay: 0.5s; }
+.terms-card:nth-child(6) { animation-delay: 0.6s; }
+.terms-card:nth-child(7) { animation-delay: 0.7s; }
+
+/* 打印样式 */
+@media print {
+    .terms-section {
+        padding: 0;
+    }
+    
+    .terms-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        margin-bottom: 20px;
+        break-inside: avoid;
+    }
+    
+    .navbar, .footer, .music-player {
+        display: none;
+    }
+}

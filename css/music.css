@@ -1,0 +1,927 @@
+/* (♡>𖥦<) /♥ 播放器专属样式 */
+:root {
+    /* 默认深色主题变量 */
+    --apple-music-bg: #000000;
+    --apple-music-primary: #FFFFFF;
+    --apple-music-secondary: rgba(255, 255, 255, 0.7);
+    --apple-music-accent: #FF2D92;
+    --apple-music-progress: #FFFFFF;
+    --apple-music-blur-layer: rgba(0, 0, 0, 0.5);
+    
+    /* 控制按钮背景色 */
+    --control-btn-large-bg: var(--apple-music-primary);
+    --control-btn-large-color: var(--apple-music-bg);
+    --control-btn-medium-bg: rgba(255, 255, 255, 0.1);
+    --control-btn-medium-color: var(--apple-music-primary);
+    
+    /* 进度条颜色 */
+    --progress-bar-bg: rgba(255, 255, 255, 0.2);
+}
+
+body.apple-music-tv {
+    background-color: var(--apple-music-bg);
+    color: var(--apple-music-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* 隐藏滚动条但保持内容可滚动 */
+.lyrics-content {
+    -ms-overflow-style: none;
+    /* IE 和 Edge */
+    scrollbar-width: none;
+    /* Firefox 支持的隐藏滚动条方法 */
+    /* Firefox */
+}
+
+/* 深色模式特定样式优化 */
+[data-theme="dark"] body.apple-music-tv {
+    --apple-music-bg: #121212;
+    --apple-music-primary: #FFFFFF;
+    --apple-music-secondary: rgba(255, 255, 255, 0.6);
+    --control-btn-medium-bg: rgba(255, 255, 255, 0.15);
+    --progress-bar-bg: rgba(255, 255, 255, 0.25);
+}
+
+/* 手机播放控件矩形深色模式优化 */
+@media (max-width: 768px) {
+    /* 增强移动设备上的按钮对比度 */
+    [data-theme="dark"] .control-btn-large {
+        background: var(--apple-music-primary);
+        color: var(--apple-music-bg);
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    }
+    
+    [data-theme="dark"] .control-btn-medium {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+    }
+    
+    /* 进度条样式优化 */
+    [data-theme="dark"] .progress-bar-apple {
+        background: rgba(255, 255, 255, 0.3);
+    }
+    
+    /* 确保播放按钮图标在深色背景下清晰可见 */
+    [data-theme="dark"] .control-btn-large img,
+    [data-theme="dark"] .control-btn-medium img {
+        filter: brightness(1);
+    }
+}
+
+.lyrics-content::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari 和 Opera */
+}
+
+.apple-music-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.music-visualizer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.7) 100%);
+    z-index: 1;
+    overflow: hidden;
+}
+
+.visualizer-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(30px) brightness(0.3);
+    z-index: -1;
+}
+
+.music-content {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+    padding: 0 100px;
+    position: relative;
+}
+
+/* 左侧内容容器 */
+.left-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    max-width: 50%;
+    position: relative;
+}
+
+/* 右侧内容容器 */
+.right-content {
+    flex: 1;
+    max-width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+}
+
+/* 默认隐藏手机端歌词容器 */
+.mobile-lyrics-container {
+    display: none;
+    width: 100%;
+    max-width: 500px;
+    height: 200px;
+    margin: 20px 0;
+}
+
+.music-album-art {
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    margin-bottom: 40px;
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+.album-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.music-info {
+    text-align: center;
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.music-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.1;
+    opacity: 1;
+    color: var(--apple-music-primary);
+}
+
+.music-artist {
+    font-size: 18px;
+    color: var(--apple-music-secondary);
+    margin-bottom: 15px;
+    opacity: 1;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    opacity: 1;
+    margin-bottom: 20px;
+}
+
+.control-btn-large {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--control-btn-large-bg);
+    color: var(--control-btn-large-color);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+}
+
+.control-btn-large:hover {
+    transform: scale(1.05);
+}
+
+.control-btn-large:active {
+    transform: scale(0.95);
+}
+
+.control-btn-large i {
+    font-size: 24px;
+}
+
+.control-btn-medium {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--control-btn-medium-bg);
+    color: var(--control-btn-medium-color);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.control-btn-medium:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.control-btn-medium i {
+    font-size: 18px;
+}
+
+.lyrics-container {
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    opacity: 1;
+}
+
+.lyrics-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 上下模糊效果 */
+.lyrics-wrapper::before,
+.lyrics-wrapper::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 120px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.lyrics-wrapper::before {
+    top: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.lyrics-wrapper::after {
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.lyrics-content {
+    width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lyric-item {
+    text-align: center;
+    font-size: 28px;
+    padding: 15px 20px;
+    color: rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+    white-space: normal;
+    word-wrap: break-word;
+    word-break: break-word;
+    max-width: 100%;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.lyric-item.active {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    opacity: 1;
+}
+
+.lyric-item.prev,
+.lyric-item.next {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 24px;
+    opacity: 0.7;
+}
+
+.music-progress {
+    width: 100%;
+    max-width: 500px;
+    margin-top: 20px;
+    opacity: 1;
+}
+
+.progress-bar-apple {
+    width: 100%;
+    height: 3px;
+    background: var(--progress-bar-bg);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.progress-fill-apple {
+    height: 100%;
+    background: var(--apple-music-progress);
+    width: 0%;
+    transition: width 0.1s ease;
+    position: relative;
+}
+
+.progress-fill-apple::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: var(--apple-music-primary);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.progress-bar-apple:hover .progress-fill-apple::after {
+    opacity: 1;
+}
+
+.time-display-apple {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--apple-music-secondary);
+    width: 100%;
+    max-width: 500px;
+    margin-top: 5px;
+}
+
+.music-player-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 0.2s;
+}
+
+/* 音频可视化样式 */
+.visualizer-bars {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    padding: 20px 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.visualizer-bar {
+    width: 4px;
+    height: 0;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.3));
+    border-radius: 2px;
+    transition: height 0.1s ease, opacity 0.1s ease;
+    max-height: 100px;
+    transform-origin: bottom;
+}
+
+/* 脉冲动画 */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+}
+
+.app-logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--apple-music-primary);
+}
+
+.app-logo span {
+    color: var(--apple-music-accent);
+}
+
+.app-nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-item {
+    color: var(--apple-music-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-item:hover {
+    color: var(--apple-music-primary);
+}
+
+.back-button {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--apple-music-primary);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 动画 */
+@keyframes albumFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* 响应式设计 */
+/* 超大屏幕 */
+@media (min-width: 1600px) {
+    .music-album-art {
+        width: 400px;
+        height: 400px;
+    }
+
+    .music-title {
+        font-size: 42px;
+    }
+
+    .music-artist {
+        font-size: 22px;
+    }
+
+    .lyric-item {
+        font-size: 36px;
+    }
+
+    .lyric-item.active {
+        font-size: 40px;
+    }
+
+    .lyric-item.prev,
+    .lyric-item.next {
+        font-size: 30px;
+    }
+
+    .control-btn-large {
+        width: 80px;
+        height: 80px;
+    }
+
+    .control-btn-large i {
+        font-size: 30px;
+    }
+
+    .control-btn-medium {
+        width: 60px;
+        height: 60px;
+    }
+
+    .control-btn-medium i {
+        font-size: 22px;
+    }
+}
+
+/* 大屏幕 */
+@media (max-width: 1200px) {
+    .music-content {
+        padding: 0 50px;
+    }
+
+    .music-album-art {
+        width: 250px;
+        height: 250px;
+    }
+
+    .lyric-item {
+        font-size: 26px;
+    }
+
+    .lyric-item.active {
+        font-size: 30px;
+    }
+
+    .lyric-item.prev,
+    .lyric-item.next {
+        font-size: 22px;
+    }
+}
+
+/* 中等屏幕 */
+@media (max-width: 992px) {
+    .music-content {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .left-content,
+    .right-content {
+        max-width: 100%;
+    }
+
+    .music-album-art {
+        width: 300px;
+        height: 300px;
+        margin-bottom: 30px;
+    }
+
+    .lyrics-container {
+        height: 300px;
+    }
+}
+
+/* 平板设备 */
+@media (max-width: 768px) {
+    .music-album-art {
+        width: 250px;
+        height: 250px;
+    }
+
+    .music-title {
+        font-size: 28px;
+    }
+
+    .music-artist {
+        font-size: 18px;
+    }
+
+    .lyric-item {
+        font-size: 22px;
+        padding: 12px 15px;
+    }
+
+    .lyric-item.active {
+        font-size: 26px;
+    }
+
+    .lyric-item.prev,
+    .lyric-item.next {
+        font-size: 18px;
+    }
+
+    .control-btn-large {
+        width: 70px;
+        height: 70px;
+    }
+
+    .control-btn-large i {
+        font-size: 22px;
+    }
+
+    .control-btn-medium {
+        width: 50px;
+        height: 50px;
+    }
+
+    .control-btn-medium i {
+        font-size: 16px;
+    }
+
+    .music-controls {
+        gap: 20px;
+    }
+
+    .lyrics-container {
+        height: 250px;
+    }
+}
+
+/* 手机设备 */
+@media (max-width: 480px) {
+    .music-content {
+        flex-direction: column;
+        padding: 0 15px;
+        height: 100%;
+        justify-content: center;
+    }
+
+    /* 隐藏右侧歌词容器 */
+    .right-content {
+        display: none;
+    }
+
+    /* 显示手机端歌词容器 */
+    .mobile-lyrics-container {
+        display: flex;
+        width: 100%;
+        margin: 15px 0;
+        height: 180px;
+    }
+
+    .music-album-art {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    /* 确保歌曲标题在小屏幕上不会溢出 */
+    .music-title {
+        font-size: 22px;
+        line-height: 1.3;
+        width: 100%;
+        max-width: 300px;
+        word-wrap: break-word;
+        hyphens: auto;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    /* 确保艺术家名称在小屏幕上不会溢出 */
+    .music-artist {
+        font-size: 16px;
+        width: 100%;
+        max-width: 280px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* 优化歌词样式 */
+    .lyric-item {
+        font-size: 18px;
+        padding: 8px 10px;
+        line-height: 1.4;
+        word-wrap: break-word;
+        hyphens: auto;
+    }
+
+    .lyric-item.active {
+        font-size: 22px;
+    }
+
+    .lyric-item.prev,
+    .lyric-item.next {
+        font-size: 16px;
+        opacity: 0.7;
+    }
+
+    /* 优化控制按钮 */
+    .control-btn-large {
+        width: 60px;
+        height: 60px;
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+
+    .control-btn-large i {
+        font-size: 20px;
+    }
+
+    .control-btn-medium {
+        width: 45px;
+        height: 45px;
+    }
+
+    .control-btn-medium i {
+        font-size: 16px;
+    }
+
+    .music-controls {
+        gap: 12px;
+        margin-bottom: 15px;
+        padding: 0 10px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* 优化进度条 */
+    .music-progress {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .time-display-apple {
+        font-size: 14px;
+    }
+
+    .app-nav {
+        display: none;
+    }
+
+    .lyrics-container {
+        height: 200px;
+    }
+
+    /* 确保所有可点击元素有足够大的触摸区域 */
+    button, a {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 优化触摸反馈 */
+    .control-btn-large:active,
+    .control-btn-medium:active {
+        transform: scale(0.95);
+        transition: transform 0.1s ease;
+    }
+
+    /* 优化背景和动画在移动端的性能 */
+    .music-visualizer {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.8) 100%);
+    }
+
+    .visualizer-bg {
+        filter: blur(20px) brightness(0.2);
+    }
+
+    /* 简化动画以提高移动端性能 */
+    @keyframes albumFloat {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    /* 隐藏滚动条但保持内容可滚动 */
+    .lyrics-content {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+}
+
+/* 小屏幕手机 */
+@media (max-width: 360px) {
+    /* 进一步减小内边距 */
+    .music-content {
+        padding: 0 10px;
+    }
+
+    /* 调整专辑封面大小 */
+    .music-album-art {
+        width: 160px;
+        height: 160px;
+        margin-bottom: 20px;
+    }
+
+    /* 优化标题显示 */
+    .music-title {
+        font-size: 20px;
+        max-width: 260px;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    /* 优化艺术家名称 */
+    .music-artist {
+        font-size: 14px;
+        max-width: 240px;
+    }
+
+    /* 调整歌词容器高度 */
+    .mobile-lyrics-container {
+        height: 160px;
+        margin: 10px 0;
+    }
+
+    /* 优化歌词字体大小 */
+    .lyric-item {
+        font-size: 16px;
+        padding: 6px 8px;
+    }
+
+    .lyric-item.active {
+        font-size: 20px;
+    }
+
+    /* 优化控制按钮大小 */
+    .control-btn-large {
+        width: 55px;
+        height: 55px;
+    }
+
+    .control-btn-large i {
+        font-size: 18px;
+    }
+
+    .control-btn-medium {
+        width: 40px;
+        height: 40px;
+    }
+
+    .control-btn-medium i {
+        font-size: 14px;
+    }
+
+    /* 进一步减小按钮间距 */
+    .music-controls {
+        gap: 10px;
+        padding: 0 5px;
+    }
+
+    /* 优化进度条显示 */
+    .music-progress {
+        max-width: 260px;
+    }
+
+    /* 优化时间显示字体 */
+    .time-display-apple {
+        font-size: 13px;
+    }
+
+    /* 优化顶部导航 */
+    .music-player-header {
+        padding: 0 10px;
+    }
+
+    .app-logo {
+        font-size: 16px;
+    }
+
+    /* 进一步优化背景效果以适应小屏幕 */
+    .visualizer-bg {
+        filter: blur(15px) brightness(0.2);
+    }
+}

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(♡>𖥦<) /♥ - 个人主页</title>
+            <link rel="icon" type="image/svg+xml" href="\image\avatar.jpg">
+            <link rel="stylesheet" href="css/styles.css">
+            <link rel="stylesheet" href="css/fonts/inter.css">
+            <link rel="stylesheet" href="css/icons/custom-icons.css">
+            <script defer src="https://cloud.umami.is/script.js"
+                data-website-id="3745b5f3-5635-49d3-9dad-12f9289c198e"></script>
+</head>
+
+<body>
+    <!-- 背景音乐播放器 -->
+    <div class="music-player" id="musicPlayer">
+        <div class="music-toggle" id="musicToggle">
+            <i class="fas fa-music"></i>
+        </div>
+        <div class="music-panel" id="musicPanel">
+            <div class="music-header">
+                <h3>背景音乐</h3>
+                <button class="close-btn" id="closeMusic" aria-label="关闭音乐面板">
+
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="music-controls">
+                <button class="control-btn" id="prevBtn" aria-label="上一首">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="control-btn play-btn" id="playBtn" aria-label="播放/暂停">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="control-btn" id="nextBtn" aria-label="下一首">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+            <div class="music-info">
+                <div class="song-title" id="songTitle">选择音乐</div>
+                <div class="song-artist" id="songArtist">-</div>
+            </div>
+            <div class="music-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="totalTime">0:00</span>
+                </div>
+            </div>
+            <div class="music-list">
+                <div class="song-item active" data-src="/mp3/蓝莲哈.mp3" data-title="蓝莲哈" data-artist="哈基米">
+                    <span class="song-name">蓝莲哈</span>
+                    <span class="song-duration">2:13</span>
+                </div>
+                <div class="song-item" data-src="/mp3/秃头少女 - 哈基米起床.mp3" data-title="哈基米起床" data-artist="哈基米">
+                    <span class="song-name">哈基米起床</span>
+                    <span class="song-duration">2:12</span>
+                </div>
+                <div class="song-item" data-src="/mp3/不再曼波.mp3" data-title="不再曼波" data-artist="哈基米">
+                    <span class="song-name">不再曼波</span>
+                    <span class="song-duration">2:28</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航栏容器 -->
+    <div id="navbar-container"></div>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 首页部分 -->
+        <section id="home" class="section home-section">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            <span class="title-line">Hello,</span>
+                            <span class="title-line"><span class="highlight">(♡>𖥦<) /♥</span></span>
+                        </h1>
+                        <p class="hero-subtitle">前端开发者 & 创意探索者</p>
+                        <div class="hero-description">
+                            <p>专注于创造具有未来感的数字体验，将技术与艺术完美融合。热爱编程，追求卓越，致力于为用户带来优秀的交互体验。</p>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="window.location.href='#projects'">查看作品</button>
+                            <button class="btn btn-secondary" onclick="window.location.href='#contact'">联系我</button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="floating-card">
+                            <div class="card-content">
+                                <div class="avatar">
+                                    <div class="avatar-circle">
+                                        <img src="/image/avatar.jpg" alt="用户头像" class="avatar-image">
+                                    </div>
+                                </div>
+                                <div class="stats">
+                                    <div class="stat-item">
+                                        <span class="stat-number">5+</span>
+                                        <span class="stat-label">项目完成</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-number">2+</span>
+                                        <span class="stat-label">年经验</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于部分 -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">关于我</h2>
+                    <p class="section-subtitle">探索我的故事和技能专长</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <div class="about-card">
+                            <h3>个人简介</h3>
+                            <p>我是一名充满激情的前端开发者，专注于创造具有未来感的数字体验。我相信技术应该与艺术完美融合，创造出既实用又美观的解决方案。</p>
+                            <p>在过去的几年里，我参与了多个创新项目，始终追求卓越和用户体验的完美平衡。我热爱学习新技术，喜欢挑战自我，不断突破技术边界。</p>
+                            <p>目前专注于现代前端技术栈，包括 React、Vue、TypeScript 等，同时也对 UI/UX 设计有浓厚的兴趣。</p>
+                        </div>
+                        <div class="skills-card">
+                            <h3>技能专长</h3>
+                            <div class="skills-grid">
+                                <div class="skill-item">
+                                    <div class="skill-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div class="skill-info">
+                                        <h4>前端开发</h4>
+                                        <p>JavaScript, HTML5, CSS3</p>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-icon">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <div class="skill-info">
+                                        <h4>移动开发</h4>
+                                        <p>响应式设计</p>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-icon">
+                                        <i class="fas fa-palette"></i>
+                                    </div>
+                                    <div class="skill-info">
+                                        <h4>UI/UX设计</h4>
+                                        <p>Figma, Adobe Creative Suite, 设计系统, 用户体验</p>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-icon">
+                                        <i class="fas fa-server"></i>
+                                    </div>
+                                    <div class="skill-info">
+                                        <h4>后端开发</h4>
+                                        <p>Node.js, Python, 数据库设计, API开发</p>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-icon">
+                                        <i class="fas fa-cloud"></i>
+                                    </div>
+                                    <div class="skill-info">
+                                        <h4>云服务</h4>
+                                        <p>华为云, 阿里云, 腾讯云</p>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="skill-icon">
+                                        <i class="fas fa-tools"></i>
+                                    </div>
+                                    <div class="skill-info">
+                                        <h4>开发工具</h4>
+                                        <p>Vscode, Pycharm, Trae CN</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- 项目部分 -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">精选项目</h2>
+                    <p class="section-subtitle">展示我的最新作品和技术实践</p>
+                </div>
+
+                <!-- 矩形包裹容器 - 包含分类筛选器和项目列表 -->
+                <div class="projects-container">
+                    <!-- 项目分类筛选器 -->
+                    <div class="project-filters">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="web">Web开发</button>
+                        <button class="filter-btn" data-filter="app">移动应用</button>
+                        <button class="filter-btn" data-filter="ai">AI</button>
+                        <button class="filter-btn" data-filter="design">设计</button>
+                    </div>
+
+                    <div class="projects-simple">
+                        <div class="project-item" data-category="design" data-status="completed"
+                            data-url="http://xn--29sx7ycx0b.com/">
+                            <div class="project-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="project-main">
+                                <h3>个人主页</h3>
+                                <p class="project-desc">一款闲来无事做的个人主页。</p>
+                                <span class="status-badge completed">已完成</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item" data-category="web" data-status="completed"
+                            data-url="https://blog.xn--29sx7ycx0b.com/">
+                            <div class="project-icon">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <div class="project-main">
+                                <h3>笔记</h3>
+                                <p class="project-desc">一个具有未来感的个人笔记平台，记录整日摆烂的生活。</p>
+                                <span class="status-badge completed">已完成</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item" data-category="app" data-status="completed" data-url="/music.html">
+                            <div class="project-icon">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <div class="project-main">
+                                <h3>音乐播放器</h3>
+                                <p class="project-desc">网易云音乐随机播放器，提供个性化的音乐推荐和播放体验。</p>
+                                <span class="status-badge completed">已完成</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item" data-category="web" data-status="in-progress">
+                            <div class="project-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="project-main">
+                                <h3>云盘</h3>
+                                <p class="project-desc">基于云技术的文件管理系统，提供安全可靠的文件存储和分享服务。</p>
+                                <span class="status-badge in-progress">开发中</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item" data-category="design" data-status="in-progress">
+                            <div class="project-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <div class="project-main">
+                                <h3>实验室</h3>
+                                <p class="project-desc">创意实验平台，收集各种有趣的HTML作品和前端实验。</p>
+                                <span class="status-badge in-progress">开发中</span>
+                            </div>
+                        </div>
+
+                        <div class="project-item" data-category="ai" data-status="in-progress">
+                            <div class="project-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="project-main">
+                                <h3>聊天助手</h3>
+                                <p class="project-desc">基于ChatGPT Next Web的智能聊天助手，提供自然语言对话服务。</p>
+                                <span class="status-badge in-progress">开发中</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 简化的项目统计 -->
+                    <div class="project-stats-simple">
+                        <div class="stat-item">
+                            <span class="stat-number">6</span>
+                            <span class="stat-label">项目总数</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">已完成</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">开发中</span>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- 联系部分 -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">联系我</h2>
+                </div>
+                <div class="contact-content-simple">
+                    <div class="contact-links">
+                        <a href="mailto:ldwjljy@foxmail.com" class="contact-link">
+                            <i class="fas fa-envelope"></i>
+                            <span>ldwjljy@foxmail.com</span>
+                        </a>
+                        <a href="https://github.com/ldwjljy" target="_blank" rel="noopener" class="contact-link">
+                            <i class="fab fa-github"></i>
+                            <span>github.com/ldwjljy</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚容器 -->
+    <div id="footer-container"></div>
+
+    <script src="js/music.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/components.js"></script>
+</body>
+
+</html>
